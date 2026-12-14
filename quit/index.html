@@ -10,211 +10,135 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🏃</text></svg>">
 
 <style>
-/* ------------------------------------------------------------------
-   單一深色主題，刻意的選擇：沿用 k1n2h3 既有頁面的視覺。
-   所有顏色都明確指定，不依賴瀏覽器預設。
-   資料顏色（--series-*）經過色盲可辨識度驗證，不要隨手改。
------------------------------------------------------------------- */
+/* 明亮清爽的運動儀表板：淺色底、藍（戒菸前）／橘（戒菸後）對照色 */
 :root {
-  color-scheme: dark;
-
-  --bg:            #0E0E10;
-  --surface:       #17171A;
-  --surface-2:     #1E1E22;
-  --line:          #2A2A30;
-  --line-soft:     #212126;
-
-  --text:          #EDEDEE;
-  --text-2:        #9A9AA0;
-  --text-3:        #6B6B72;
-
-  --brand:         #FFB23E;   /* 品牌色：標題與大數字。不當資料色使用。 */
-  --brand-dim:     #4A3413;
-
-  --series-1:      #3987e5;   /* 戒菸前 */
-  --series-2:      #c98500;   /* 戒菸後 */
-  --good:          #199e70;
-
-  /* 心率區間是有序的強度，所以用單一色相、明度遞增的序列色階，
-     不是七個各自為政的顏色。越亮＝越吃力。 */
-  --z1: #4d4230;  --z2: #6b5730;  --z3: #8c6c2b;
-  --z4: #ae8324;  --z5: #cf9c1f;  --z6: #eeb63a;  --z7: #ffd68a;
-
-  --radius: 12px;
-  --mono: "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
-          "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  color-scheme: light;
+  --bg:#F4F8F6; --surface:rgba(255,255,255,.92); --surface-2:#EEF4F1;
+  --line:#DCE8E2; --line-soft:#E7EFEA;
+  --text:#16211D; --text-2:#46564F; --text-3:#5F7169;
+  --brand:#0F766E; --brand-dim:#BFE3DC;
+  --series-1:#2563EB; --series-2:#EA580C; --good:#059669;
+  --z1:#E8DCC0; --z2:#E3C98F; --z3:#D9A94F; --z4:#C77F1F;
+  --z5:#B45309; --z6:#92400E; --z7:#78350F;
+  --radius:20px; --shadow:0 10px 30px rgba(22,60,50,.08),0 2px 8px rgba(22,60,50,.05);
+  --mono:"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 15% -5%,rgba(45,212,191,.20),transparent 60%),
+    radial-gradient(800px 460px at 95% 0%,rgba(251,146,60,.16),transparent 55%),
+    linear-gradient(180deg,#F8FBF9,var(--bg) 420px);}
+.wrap{max-width:920px;margin:0 auto;padding:48px 20px 84px;display:flex;flex-direction:column;gap:36px}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);margin:0}
+h1{font-size:clamp(32px,6vw,44px);font-weight:800;letter-spacing:-.03em;margin:8px 0 0;line-height:1.15}
+h2{font-size:19px;font-weight:750;letter-spacing:-.01em;margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .sub{font-size:12.5px;font-weight:500;color:var(--text-2)}
+section{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.tnum{font-variant-numeric:tabular-nums}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:38px 24px 32px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#0B3B36 0%,#0F766E 52%,#14919B 78%,#F97316 135%);
+  box-shadow:0 24px 50px rgba(15,118,110,.28)}
+.hero::after{content:"";position:absolute;inset:auto -80px -140px auto;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
+.hero .label{position:relative;z-index:1;font-size:13px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.88);margin:0 0 18px}
+.clock{position:relative;z-index:1;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.unit{min-width:82px;padding:12px 8px;border-radius:18px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.unit .n{font-family:var(--mono);font-size:clamp(32px,8vw,52px);font-weight:700;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.unit .u{font-size:11px;font-weight:700;color:rgba(255,255,255,.78);letter-spacing:.14em;margin-top:4px}
+.hero .since{position:relative;z-index:1;margin:18px 0 0;font-size:13px;font-weight:600;color:#FFE7C2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(22,60,50,.12)}
+.tile .k{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--text-2);margin:0 0 8px}
+.tile .v{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:14px;font-weight:500;color:var(--text-2);margin-left:3px}
+.tile .note{font-size:12.5px;color:var(--text-3);margin:8px 0 0;line-height:1.6}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--text-2);margin:0 0 14px;line-height:1.65}
+.chart-scroll{overflow-x:auto;padding-bottom:4px}
+svg{display:block;max-width:100%}
+svg text{font-family:var(--sans);fill:var(--text-2)}
+.axis-line{stroke:#B9CCC3;stroke-width:1}
+.grid-line{stroke:var(--line-soft);stroke-width:1}
+.tick{font-size:11.5px;fill:var(--text-3)}
+.mark{transition:opacity .12s}
+.chart:hover .mark{opacity:.45}
+.chart .mark:hover,.chart .mark.on,.chart .mark:focus{opacity:1;outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:11px;height:11px;border-radius:4px;flex:none}
+.tip{position:fixed;z-index:20;pointer-events:none;background:#16211D;border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#fff;
+  box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;transition:opacity .1s;max-width:240px}
+.tip.show{opacity:1}
+.tip b{color:#FDBA74;font-weight:700}
+.tip .row{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11.5px}
+.tip .row span:first-child{color:#C7D2CC;font-family:var(--sans)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(228px,100%),1fr));gap:12px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;
+  display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 16px rgba(22,60,50,.05);transition:transform .18s ease}
+.badge:hover{transform:translateY(-2px)}
+.badge.done{border-color:#F3C98B;background:linear-gradient(180deg,#FFF7E8,#fff 72%)}
+.badge .top{display:flex;align-items:center;gap:9px}
+.badge .ico{font-size:17px;line-height:1;filter:grayscale(1) opacity(.4)}
+.badge.done .ico{filter:none}
+.badge .name{font-size:14px;font-weight:700}
+.badge.done .name{color:#9A4A00}
+.badge .why{font-size:12.5px;color:var(--text-2);line-height:1.6}
+.badge .when{font-family:var(--mono);font-size:11.5px;color:var(--text-3)}
+.bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--series-1),#38BDF8);border-radius:99px}
+.group-title{font-size:12px;font-weight:700;color:var(--brand);font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:8px 0 -4px}
+.runs{display:flex;flex-direction:column;gap:10px}
+.run{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 17px;
+  display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 16px rgba(22,60,50,.05);transition:border-color .15s ease,transform .15s ease}
+.run.after{border-left:4px solid var(--series-2)}
+.run.before{border-left:4px solid var(--series-1)}
+.run .line1{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.run .date{font-family:var(--mono);font-size:12px;color:var(--text-3);min-width:92px}
+.run .dist{font-family:var(--mono);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.run .facts{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.run .facts b{color:var(--text);font-weight:600}
+.zbar{display:flex;height:9px;border-radius:99px;overflow:hidden;gap:2px}
+.zbar>i{display:block;height:100%}
+.zbar>i:first-child{border-radius:99px 0 0 99px}
+.zbar>i:last-child{border-radius:0 99px 99px 0}
+.zlegend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;font-weight:600;color:var(--text-2);margin:0 0 12px}
+.zlegend span{display:inline-flex;align-items:center;gap:6px}
+.run.has-detail{cursor:pointer}
+.run.has-detail:hover{border-color:#B9CCC3;transform:translateY(-1px)}
+.run .chev{margin-left:auto;color:var(--brand);font-size:12px;font-weight:700;font-family:var(--mono);
+  background:#E6F4F1;border:0;border-radius:99px;cursor:pointer;padding:7px 12px}
+.run .chev:hover{background:#D3ECE6;color:#0B5A53}
+.run .chev:focus-visible{outline:3px solid rgba(15,118,110,.45);outline-offset:2px}
+.detail{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:16px;overflow-x:auto}
+.splits{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.splits th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:600;text-align:right;padding:0 0 7px}
+.splits th:first-child,.splits td:first-child{text-align:left}
+.splits td{padding:4px 0;text-align:right;color:var(--text-2);font-family:var(--mono)}
+.splits td.km,.splits td.p{color:var(--text)}
+.splits .track{width:46%;padding-left:14px}
+.splits .track>i{display:block;height:7px;border-radius:99px;background:linear-gradient(90deg,#FB923C,var(--series-2))}
+.splits tr.fastest td.p{color:#C2410C;font-weight:700}
+.detail h4{margin:0 0 8px;font-size:12px;color:var(--text-3);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+footer{border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--text-3);line-height:1.75}
+footer a{color:var(--brand);font-weight:600}
+.state{padding:28px;text-align:center;color:var(--text-2);font-size:13.5px}
+@media (max-width:560px){
+  .wrap{padding:28px 14px 60px;gap:28px}
+  .card{padding:16px;border-radius:18px}
+  .hero{padding:28px 14px 24px;border-radius:24px}
+  .clock{gap:7px}.unit{min-width:64px;flex:1 1 64px;padding:10px 4px}
+  .run{padding:14px}.run .date{min-width:auto}
+  .run .facts{gap:8px 12px;font-size:12px}
+  .run .chev{margin-left:0}
+  .splits .track{display:none}
+  .tiles,.badges{grid-template-columns:1fr}
 }
-
-.wrap {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 40px 20px 80px;
-  display: flex;
-  flex-direction: column;
-  gap: 34px;
-}
-
-/* ---------- 通用 ---------- */
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin: 0;
-}
-h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 0; }
-h2 {
-  font-size: 17px; font-weight: 600; letter-spacing: -.01em;
-  margin: 0; display: flex; align-items: baseline; gap: 10px;
-}
-h2 .sub { font-size: 12.5px; font-weight: 400; color: var(--text-2); letter-spacing: 0; }
-
-section { display: flex; flex-direction: column; gap: 14px; }
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px;
-}
-.tnum { font-variant-numeric: tabular-nums; }
-
-/* ---------- 戒菸計時 ---------- */
-.hero {
-  background: linear-gradient(180deg, #1C1710 0%, var(--surface) 62%);
-  border: 1px solid var(--brand-dim);
-  border-radius: var(--radius);
-  padding: 30px 24px 26px;
-  text-align: center;
-}
-.hero .label { font-size: 12.5px; color: var(--text-2); margin: 0 0 14px; }
-.clock { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
-.unit { min-width: 72px; }
-.unit .n {
-  font-family: var(--mono);
-  font-size: clamp(30px, 8vw, 46px);
-  font-weight: 600;
-  line-height: 1.05;
-  color: var(--brand);
-  font-variant-numeric: tabular-nums;
-}
-.unit .u { font-size: 11px; color: var(--text-3); letter-spacing: .1em; }
-.hero .since { margin: 16px 0 0; font-size: 12.5px; color: var(--text-3); }
-
-/* ---------- 數字磚 ---------- */
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-.tile .k { font-size: 12px; color: var(--text-2); margin: 0 0 8px; }
-.tile .v { font-family: var(--mono); font-size: 27px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.tile .v small { font-size: 14px; font-weight: 400; color: var(--text-2); margin-left: 3px; }
-.tile .note { font-size: 12px; color: var(--text-3); margin: 7px 0 0; line-height: 1.55; }
-
-/* ---------- 圖表 ---------- */
-figure { margin: 0; }
-figcaption { font-size: 12.5px; color: var(--text-2); margin: 0 0 14px; line-height: 1.6; }
-.chart-scroll { overflow-x: auto; }
-svg { display: block; max-width: 100%; }
-svg text { font-family: var(--sans); fill: var(--text-2); }
-.axis-line { stroke: var(--line); stroke-width: 1; }
-.grid-line { stroke: var(--line-soft); stroke-width: 1; }
-.tick { font-size: 10.5px; fill: var(--text-3); }
-.mark { transition: opacity .12s; }
-.chart:hover .mark { opacity: .45; }
-.chart .mark:hover, .chart .mark.on { opacity: 1; }
-
-.legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 12px; font-size: 12.5px; color: var(--text-2); }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
-
-.tip {
-  position: fixed; z-index: 20; pointer-events: none;
-  background: var(--surface-2); border: 1px solid var(--line);
-  border-radius: 8px; padding: 9px 11px;
-  font-size: 12.5px; line-height: 1.55; color: var(--text);
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
-  opacity: 0; transition: opacity .1s;
-  max-width: 240px;
-}
-.tip.show { opacity: 1; }
-.tip b { color: var(--brand); font-weight: 600; }
-.tip .row { display: flex; justify-content: space-between; gap: 14px; font-family: var(--mono); font-size: 11.5px; }
-.tip .row span:first-child { color: var(--text-2); font-family: var(--sans); }
-
-/* ---------- 徽章 ---------- */
-.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 12px; }
-.badge {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 15px 17px;
-  display: flex; flex-direction: column; gap: 6px;
-}
-.badge.done { border-color: var(--brand-dim); background: linear-gradient(180deg, #1B1610, var(--surface) 70%); }
-.badge .top { display: flex; align-items: center; gap: 9px; }
-.badge .ico { font-size: 17px; line-height: 1; filter: grayscale(1) opacity(.35); }
-.badge.done .ico { filter: none; }
-.badge .name { font-size: 14px; font-weight: 600; }
-.badge.done .name { color: var(--brand); }
-.badge .why { font-size: 12px; color: var(--text-2); line-height: 1.6; }
-.badge .when { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
-.bar { height: 4px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--series-1); border-radius: 99px; }
-.group-title { font-size: 12px; color: var(--text-3); font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 -4px; }
-
-/* ---------- 活動清單 ---------- */
-.runs { display: flex; flex-direction: column; gap: 8px; }
-.run {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 14px 16px;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.run.after { border-left: 3px solid var(--series-2); }
-.run.before { border-left: 3px solid var(--series-1); }
-.run .line1 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.run .date { font-family: var(--mono); font-size: 12px; color: var(--text-3); min-width: 92px; }
-.run .dist { font-family: var(--mono); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.run .facts { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--mono); font-size: 12.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.run .facts b { color: var(--text); font-weight: 500; }
-.zbar { display: flex; height: 9px; border-radius: 99px; overflow: hidden; gap: 2px; background: transparent; }
-.zbar > i { display: block; height: 100%; }
-.zbar > i:first-child { border-radius: 99px 0 0 99px; }
-.zbar > i:last-child { border-radius: 0 99px 99px 0; }
-.zlegend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-2); margin: 0 0 12px; }
-.zlegend span { display: inline-flex; align-items: center; gap: 6px; }
-
-.run.has-detail { cursor: pointer; }
-.run.has-detail:hover { border-color: #3A3A42; }
-.run .chev { margin-left: auto; color: var(--text-3); font-size: 11px; font-family: var(--mono); }
-.detail { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 16px; }
-.splits { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.splits th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
-             color: var(--text-3); font-weight: 500; text-align: right; padding: 0 0 7px; }
-.splits th:first-child, .splits td:first-child { text-align: left; }
-.splits td { padding: 4px 0; text-align: right; color: var(--text-2); font-family: var(--mono); }
-.splits td.km { color: var(--text); }
-.splits td.p { color: var(--text); }
-.splits .track { width: 46%; padding-left: 14px; }
-.splits .track > i { display: block; height: 7px; border-radius: 99px; background: var(--series-2); }
-.splits tr.fastest td.p { color: var(--brand); font-weight: 600; }
-.detail h4 { margin: 0 0 8px; font-size: 12px; color: var(--text-3); font-family: var(--mono);
-             letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
-
-footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 12px; color: var(--text-3); line-height: 1.7; }
-footer a { color: var(--text-2); }
-
-.state { padding: 28px; text-align: center; color: var(--text-2); font-size: 13.5px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -279,20 +203,31 @@ const ZONE_NAME = ["Z1 恢復", "Z2 有氧", "Z3 節奏", "Z4 閾值", "Z5 無�
 
 /* ---------------------------------------------------------------- 提示框 */
 const tipEl = document.getElementById("tip");
+const hideTip = () => tipEl.classList.remove("show");
+addEventListener("scroll", hideTip, { passive: true });
+addEventListener("resize", hideTip);
 function bindTip(node, html) {
   const show = (e) => {
     tipEl.innerHTML = html;
     tipEl.classList.add("show");
     const pad = 14, w = tipEl.offsetWidth, h = tipEl.offsetHeight;
-    let x = e.clientX + pad, y = e.clientY - h - pad;
-    if (x + w > innerWidth - 8) x = e.clientX - w - pad;
-    if (y < 8) y = e.clientY + pad;
+    // 鍵盤聚焦沒有座標，改用元素本身的位置
+    const r = node.getBoundingClientRect();
+    const cx = e?.clientX ?? (r.left + r.width / 2);
+    const cy = e?.clientY ?? r.top;
+    let x = cx + pad, y = cy - h - pad;
+    if (x + w > innerWidth - 8) x = cx - w - pad;
+    if (y < 8) y = cy + pad;
     tipEl.style.left = x + "px";
     tipEl.style.top = y + "px";
   };
+  node.setAttribute("tabindex", "0");
   node.addEventListener("pointerenter", show);
   node.addEventListener("pointermove", show);
-  node.addEventListener("pointerleave", () => tipEl.classList.remove("show"));
+  node.addEventListener("pointerleave", hideTip);
+  node.addEventListener("click", show);       // 觸控點按也能看到數值
+  node.addEventListener("focus", () => show());
+  node.addEventListener("blur", hideTip);
 }
 
 /* ---------------------------------------------------------------- 主流程 */
@@ -337,8 +272,14 @@ function render(profile, runs) {
   );
 
   const last = runs[runs.length - 1];
+  // 資料來源沒有提供「最後同步時間」欄位，所以不捏造時間；
+  // 改標明最後一筆活動距今幾天，讓同步中斷比較容易被察覺。
+  const daysAgo = last
+    ? Math.max(0, Math.floor((Date.now() - last.t.getTime()) / 86400000)) : null;
   document.getElementById("updated").textContent =
-    last ? `最後一筆活動：${last.day}。` : "";
+    last ? `最後一筆活動：${last.day}（${daysAgo === 0 ? "今天" : `${daysAgo} 天前`}）。` +
+           (daysAgo >= 4 ? "若這段期間有跑卻沒出現，可能是同步中斷。" : "")
+         : "";
 }
 
 /* ---------------------------------------------------------------- 戒菸計時 */
@@ -436,10 +377,10 @@ function comparison(runs, quit) {
 
   const node = el(`
     <section>
-      <h2>戒菸前後的同期對照 <span class="sub">各取 ${days} 天</span></h2>
+      <h2>戒菸前後的同期對照 <span class="sub">各取 ${days} 天（含今天）</span></h2>
       <div class="card">
         <figure>
-          <figcaption>把戒菸之後這 ${days} 天，跟緊接在戒菸之前、一樣長的 ${days} 天放在一起比。
+          <figcaption>把戒菸之後含今天共 ${days} 天（完整經過 ${days - 1} 天多），跟緊接在戒菸之前、一樣長的 ${days} 天放在一起比。
             同樣的天數、同一個人、同一副身體，唯一的差別是有沒有菸。</figcaption>
           <div class="chart-scroll">
             <svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"
@@ -485,8 +426,8 @@ function monthlyChart(runs, quit) {
   const months = [...by.keys()].sort();
   const quitKey = `${quit.getFullYear()}-${String(quit.getMonth() + 1).padStart(2, "0")}`;
 
-  const W = Math.max(560, months.length * 46), H = 250;
-  const padL = 40, padR = 12, padB = 34, padT = 14;
+  const W = Math.max(560, months.length * 46), H = 262;
+  const padL = 40, padR = 12, padB = 34, padT = 30;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const max = Math.max(...months.map((m) => by.get(m).km), 10);
   const niceMax = Math.ceil(max / 20) * 20;
@@ -520,7 +461,12 @@ function monthlyChart(runs, quit) {
       seg = `<rect x="${left}" y="${base - h}" width="${bw}" height="${h}" rx="4"
                    fill="${d.after > 0 ? "var(--series-2)" : "var(--series-1)"}"></rect>`;
     }
-    bars += `<g class="mark">${seg}
+    const isCurrent = m === `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}`;
+    const valueLabel = `<text class="tick" x="${x(i)}" y="${y(d.km) - 6}" text-anchor="middle"
+                             fill="var(--text)">${n1(d.km)}</text>` +
+      (isCurrent ? `<text class="tick" x="${x(i)}" y="${y(d.km) - 19}" text-anchor="middle"
+                          fill="var(--brand)">本月至今</text>` : "");
+    bars += `<g class="mark">${seg}${valueLabel}
       <rect x="${x(i) - (plotW / months.length) / 2}" y="${padT}"
             width="${plotW / months.length}" height="${plotH}" fill="transparent"></rect>
     </g>`;
@@ -570,7 +516,7 @@ function monthlyChart(runs, quit) {
     const split = d.before > 0 && d.after > 0
       ? `<div class="row"><span>戒菸前</span><span>${n1(d.before)} km</span></div>
          <div class="row"><span>戒菸後</span><span>${n1(d.after)} km</span></div>` : "";
-    bindTip(g, `<b>${m}</b>
+    bindTip(g, `<b>${m}${m === `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}` ? "（本月至今）" : ""}</b>
       <div class="row"><span>里程</span><span>${n1(d.km)} km</span></div>
       ${split}
       <div class="row"><span>次數</span><span>${d.n} 趟</span></div>
@@ -611,6 +557,15 @@ function paceChart(runs, quit) {
               stroke="var(--surface)" stroke-width="2"></circle>`;
   }).join("");
 
+  // 日期橫軸：約每 1/4 區間一個刻度
+  let dateTicks = "";
+  for (let i = 0; i <= 4; i++) {
+    const t = t0 + ((t1 - t0) * i) / 4;
+    const d = new Date(t);
+    const label = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const anchor = i === 0 ? "start" : i === 4 ? "end" : "middle";
+    dateTicks += `<text class="tick" x="${x(t)}" y="${H - 8}" text-anchor="${anchor}">${label}</text>`;
+  }
   const qx = x(quit.getTime());
   const qLine = qx > padL && qx < W - padR
     ? `<line x1="${qx}" x2="${qx}" y1="${padT}" y2="${padT + plotH}" stroke="var(--brand)"
@@ -624,11 +579,16 @@ function paceChart(runs, quit) {
       <div class="card">
         <figure>
           <figcaption>縱軸往上是越快。只計入 2 公里以上的活動，短程熱身會把趨勢拉歪。</figcaption>
+          <div class="legend">
+            <span><i class="swatch" style="background:var(--series-1)"></i>戒菸前</span>
+            <span><i class="swatch" style="background:var(--series-2)"></i>戒菸後</span>
+          </div>
           <div class="chart-scroll">
             <svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"
                  aria-label="每趟跑步配速散布圖">
               ${grid}${qLine}${dots}
               <line class="axis-line" x1="${padL}" x2="${W - padR}" y1="${padT + plotH}" y2="${padT + plotH}"></line>
+              ${dateTicks}
             </svg>
           </div>
         </figure>
@@ -691,13 +651,15 @@ function recentRuns(runs, quit) {
     const splits = r.splits || [];
     if (splits.length) {
       item.classList.add("has-detail");
-      item.querySelector(".line1").append(el('<span class="chev">展開 ▾</span>'));
-      const chev = item.querySelector(".chev");
+      const chev = el('<button type="button" class="chev" aria-expanded="false">展開 ▾</button>');
+      item.querySelector(".line1").append(chev);
       let open = false, panel = null;
       item.addEventListener("click", (e) => {
-        if (e.target.closest(".zbar")) return;   // 心率條上有自己的提示，別誤觸
+        // 展開內容與心率條不在可點區內，避免看分段表時誤觸收合
+        if (e.target.closest(".zbar, .detail")) return;
         open = !open;
         chev.textContent = open ? "收合 ▴" : "展開 ▾";
+        chev.setAttribute("aria-expanded", String(open));
         if (open) { panel = runDetail(r, splits); item.append(panel); }
         else if (panel) { panel.remove(); panel = null; }
       });
@@ -814,13 +776,13 @@ function badges({ quit, lifetimeKm, afterKm, after, runs }) {
           why: "味覺和嗅覺開始回來，食物突然變得有味道。", when: dayWhen(7) },
         { ico: "🫁", name: "滿兩週", t: 14, v: days, u: "天",
           why: "肺部纖毛重新運作，循環改善，跑起來比較不喘。", when: dayWhen(14) },
-        { ico: "🌙", name: "滿一個月", t: 30, v: days, u: "天",
+        { ico: "🌙", name: "滿一個月（30 天）", t: 30, v: days, u: "天",
           why: "肺功能明顯改善，多數人這時已經不太會突然想抽。", when: dayWhen(30) },
-        { ico: "🍀", name: "滿三個月", t: 90, v: days, u: "天",
+        { ico: "🍀", name: "滿三個月（90 天）", t: 90, v: days, u: "天",
           why: "循環與肺功能的改善大致穩定下來。", when: dayWhen(90) },
-        { ico: "🏔", name: "滿半年", t: 182, v: days, u: "天",
+        { ico: "🏔", name: "滿半年（182 天）", t: 182, v: days, u: "天",
           why: "咳嗽與呼吸道感染的頻率通常已經明顯下降。", when: dayWhen(182) },
-        { ico: "🎖", name: "滿一年", t: 365, v: days, u: "天",
+        { ico: "🎖", name: "滿一年（365 天）", t: 365, v: days, u: "天",
           why: "心血管疾病的風險相較於持續吸菸大幅降低。", when: dayWhen(365) },
       ],
     },
@@ -839,7 +801,8 @@ function badges({ quit, lifetimeKm, afterKm, after, runs }) {
       items: [4000, 4500, 5000, 6000].map((t) => ({
         ico: "🌍", name: `生涯 ${t.toLocaleString()} 公里`, t, v: lifetimeKm, u: "km",
         why: t === 4000 ? "十一年跑齡累積下來的距離。"
-           : `離目前還有 ${n1(Math.max(0, t - lifetimeKm))} 公里。`,
+           : lifetimeKm >= t ? "已經跑到了。"
+           : `還差 ${n1(t - lifetimeKm)} 公里就到。`,
         when: null,
       })),
     },
@@ -851,10 +814,12 @@ function badges({ quit, lifetimeKm, afterKm, after, runs }) {
         { ico: "🥇", name: "全程馬拉松距離", t: 42.2, v: longestAfter, u: "km", why: "42.195 公里。", when: null },
         { ico: "⚡", name: "配速破 6:00", t: 1, v: bestPace <= 360 ? 1 : 0, u: "flag",
           why: bestPace === Infinity ? "戒菸後還沒有 3 公里以上的紀錄。"
-             : `目前最佳 ${pace(bestPace)}/km（3 公里以上）。`, when: null },
+             : bestPace <= 360 ? `已突破，目前最佳 ${pace(bestPace)}/km（3 公里以上）。`
+             : `目前最佳 ${pace(bestPace)}/km（3 公里以上），還要再快 ${pace(bestPace - 360)}。`, when: null },
         { ico: "🔥", name: "配速破 5:30", t: 1, v: bestPace <= 330 ? 1 : 0, u: "flag",
           why: bestPace === Infinity ? "戒菸後還沒有 3 公里以上的紀錄。"
-             : `目前最佳 ${pace(bestPace)}/km，還要再快 ${pace(Math.max(0, bestPace - 330))}。`, when: null },
+             : bestPace <= 330 ? `已突破，目前最佳 ${pace(bestPace)}/km。`
+             : `目前最佳 ${pace(bestPace)}/km，還要再快 ${pace(bestPace - 330)}。`, when: null },
       ],
     },
   ];
@@ -878,7 +843,7 @@ function badges({ quit, lifetimeKm, afterKm, after, runs }) {
               : `<div class="bar"><i style="width:${pct}%"></i></div>
                  <div class="when">${b.u === "km"
                       ? `還差 ${n1(Math.max(0, b.t - b.v))} km`
-                      : `還有 ${Math.ceil(b.t - b.v)} 天`}</div>`}
+                      : `還有 ${Math.ceil(b.t - b.v)} 天${b.when ? `（目標 ${b.when}）` : ""}`}</div>`}
         </div>`));
     });
     wrap.append(grid);
