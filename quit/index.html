@@ -193,7 +193,8 @@ const KM = (m) => m / 1000;
 const n1 = (x) => x.toFixed(1);
 const pace = (s) => {
   if (!s || !isFinite(s)) return "—";
-  const m = Math.floor(s / 60), sec = Math.round(s % 60);
+  const t = Math.round(s); // 先四捨五入總秒數，避免秒數進位成 60（如 5:60）
+  const m = Math.floor(t / 60), sec = t % 60;
   return `${m}:${String(sec).padStart(2, "0")}`;
 };
 const hms = (s) => {
